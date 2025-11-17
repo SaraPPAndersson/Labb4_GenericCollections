@@ -7,13 +7,13 @@
             //Created restaurant objects 
             var restaurant = new Restaurant();
            
-            //Adding items to the menu list inside restaurant object 
+            //Cretated menu object
             var carbonara = new MenuItem(1, "Carbonara", 129);
             var margherita = new MenuItem(2,"Margherita", 99);
             var cheeseburgare = new MenuItem(3, "Cheeseburgare", 149);
             var ceasarsallad = new MenuItem(4,"Ceasarsallad", 89);
          
-            //Adding items to the menu list inside restaurant object 
+            //Added meal in menu
             restaurant.AddToMenu(carbonara);
             restaurant.AddToMenu(margherita);
             restaurant.AddToMenu(cheeseburgare);
@@ -21,23 +21,15 @@
             Console.WriteLine("--------------------");
             //Show current menu 
             restaurant.ShowMenu();
-            
+
             //Cretated order from the menu list
-            var order1 = new Order(new List<MenuItem>(), 23);
-            order1.AddItem(carbonara);
-            order1.AddItem(cheeseburgare);
+            var order1 = new Order(new List<MenuItem>() {carbonara, cheeseburgare }, 23);
             restaurant.CreateOrder(order1);
 
-            var order2 = new Order(new List<MenuItem>(), 25);
-            order2.AddItem(margherita);
-            order2.AddItem(cheeseburgare);
-            order2.AddItem(ceasarsallad);
+            var order2 = new Order(new List<MenuItem>() {margherita, cheeseburgare, ceasarsallad }, 25);
             restaurant.CreateOrder(order2);
 
-            var order3 = new Order(new List<MenuItem>(), 28);
-            order3.AddItem(carbonara);
-            order3.AddItem(margherita);
-            order3.AddItem(margherita);
+            var order3 = new Order(new List<MenuItem>(){ carbonara, margherita,margherita}, 28);
             restaurant.CreateOrder(order3);
             Console.WriteLine("--------------------");
 
@@ -48,8 +40,8 @@
             restaurant.ShowOrderCount();
             Console.WriteLine("--------------------");
             //Create new order 
-            var order4 = new Order(new List<MenuItem>(), 20);
-            order4.AddItem(ceasarsallad);
+            var order4 = new Order(new List<MenuItem>() { ceasarsallad }, 20);
+            
             restaurant.CreateOrder(order4);
             restaurant.ShowOrderCount();
             restaurant.HandleOrder();

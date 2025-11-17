@@ -10,11 +10,10 @@ namespace Labb4_GenericCollections
     {
         // I denna klass använder vi i stället private fields
         static int orderIdCounter = 1;
-        private int _orderId;
-        
+        private int _orderId; 
         private List<MenuItem> _orderItems;
         private int _tableNumber;
-
+        public int OrderId { get { return _orderId; } } 
         public Order(List<MenuItem> orderItems, int tableNumber)
         {
             // Automatiskt skapande av id
@@ -51,12 +50,6 @@ namespace Labb4_GenericCollections
             }
             //Return total price 
             return total;
-        }
-        //Method to add one more item in the order 
-        public void AddItem(MenuItem item)
-        {
-            //Add the item to the list of order items 
-            _orderItems.Add(item);
         }
         public void ShowCreatedOrder()
         {
