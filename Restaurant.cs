@@ -86,8 +86,15 @@ namespace Labb4_GenericCollections
         //To show how many orders are in the queue 
         public void ShowOrderCount()
         {
+            if (_orderQueue.Count == 1)
+            {
+                Console.WriteLine($"\nDet finns {_orderQueue.Count} order i kön");
+            }
+            if(_orderQueue.Count >1)
+            {
+                Console.WriteLine($"\nDet finns {_orderQueue.Count} ordrar i kön");
+            }
             
-            Console.WriteLine($"\nDet finns {_orderQueue.Count} ordrar i kön");
         }
        
     }
